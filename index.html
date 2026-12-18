@@ -1750,8 +1750,8 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
                 let tg=this.posTree; if(mode==='SCATTER')tg=this.posScatter; else if(mode==='FOCUS'){if(this.mesh===ft){let off=new THREE.Vector3(0,camera.position.y,camera.position.z-12);const im=new THREE.Matrix4().copy(mainGroup.matrixWorld).invert();tg=off.applyMatrix4(im);}else tg=this.posScatter;}
                 const ls=(mode==='FOCUS'&&this.mesh===ft)?8.0:4.0; this.mesh.position.lerp(tg,ls*dt);
                 if(mode==='SCATTER'){this.mesh.rotation.x+=this.spinSpeed.x*dt;this.mesh.rotation.y+=this.spinSpeed.y*dt;this.mesh.rotation.z+=this.spinSpeed.z*dt;}else if(mode==='TREE'){this.mesh.rotation.x=THREE.MathUtils.lerp(this.mesh.rotation.x,0,dt);this.mesh.rotation.z=THREE.MathUtils.lerp(this.mesh.rotation.z,0,dt);this.mesh.rotation.y+=0.5*dt;}
-                if(mode==='FOCUS'&&this.mesh===ft){this.mesh.lookAt(camera.position);if(STATE.focusType===1)this.mesh.rotateZ(0.38);if(STATE.focusType===2)this.mesh.rotateZ(-0.15);if(STATE.focusType===3)this.mesh.rotateX(-0.4);}
-                let s=this.baseScale;if(this.isDust){s=this.baseScale*(0.8+0.4*Math.sin(clock.elapsedTime*4+this.mesh.id));if(mode==='TREE')s=0;}else if(mode==='SCATTER'&&this.type==='PHOTO')s=this.baseScale*2.5;else if(mode==='FOCUS'){if(this.mesh===ft){if(STATE.focusType===2)s=3.5;else if(STATE.focusType===3)s=4.8;else s=Math.min(4.2,5.3*camera.aspect);}else s=this.baseScale*0.8;}this.mesh.scale.setScalar(THREE.MathUtils.lerp(this.mesh.scale.x,s,6*dt));
+                if(mode==='FOCUS'&&this.mesh===ft){this.mesh.quaternion.copy(mainGroup.quaternion).invert();if(STATE.focusType===1)this.mesh.rotateZ(0.38);if(STATE.focusType===2)this.mesh.rotateZ(-0.15);if(STATE.focusType===3)this.mesh.rotateX(-0.4);}
+                let s=this.baseScale;if(this.isDust){s=this.baseScale*(0.8+0.4*Math.sin(clock.elapsedTime*4+this.mesh.id));if(mode==='TREE')s=0;}else if(mode==='SCATTER'&&this.type==='PHOTO')s=this.baseScale*2.5;else if(mode==='FOCUS'){if(this.mesh===ft){if(STATE.focusType===2)s=3.5;else if(STATE.focusType===3)s=4.8;else s=Math.min(4.05,5.05*camera.aspect);}else s=this.baseScale*0.8;}this.mesh.scale.setScalar(THREE.MathUtils.lerp(this.mesh.scale.x,s,6*dt));
             }
         }
 
@@ -1785,10 +1785,10 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
                 topper.position.set(0,CONFIG.particles.treeHeight/2+1.36,0);
                 const cv=document.createElement('canvas');cv.width=cv.height=128;
                 const x=cv.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
-                g.addColorStop(0,'#ffe99cff');g.addColorStop(.25,'#ffbb48a3');g.addColorStop(.6,'#ff9d231e');g.addColorStop(1,'#ff9d2300');
+                g.addColorStop(0,'#ffe99cff');g.addColorStop(.21,'#ffbb4873');g.addColorStop(.44,'#ff9d231c');g.addColorStop(.62,'#ff9d2306');g.addColorStop(.82,'#ff9d2301');g.addColorStop(1,'#ff9d2300');
                 x.fillStyle=g;x.fillRect(0,0,128,128);
-                const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.62}));
-                glow.scale.set(8,8,1);topper.add(glow);mainGroup.add(topper);
+                const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.39}));
+                glow.scale.set(9,9,1);topper.add(glow);mainGroup.add(topper);
             }
         }
         function drawInstances(time){
@@ -2049,9 +2049,10 @@ window.addEventListener('keydown', (e) => {
             // Updated Rotation Logic
 if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.rotationSpeed*2.0;STATE.rotation.x+=manualRotateState.x*s*dt;STATE.rotation.y+=manualRotateState.y*s*dt;}
             else if(STATE.mode==='SCATTER'&&STATE.hand.detected){const th=0.3,s=CONFIG.interaction.rotationSpeed;if(STATE.hand.x>th)STATE.rotation.y-=s*dt*(STATE.hand.x-th);else if(STATE.hand.x<-th)STATE.rotation.y-=s*dt*(STATE.hand.x+th);if(STATE.hand.y<-th)STATE.rotation.x+=s*dt*(-STATE.hand.y-th);else if(STATE.hand.y>th)STATE.rotation.x-=s*dt*(STATE.hand.y-th);}
-            else{if(STATE.mode==='TREE'){STATE.rotation.y+=0.3*dt;STATE.rotation.x+=(0-STATE.rotation.x)*2.0*dt;}else STATE.rotation.y+=0.1*dt;}
+            else{if(STATE.mode==='TREE'){STATE.rotation.y+=0.3*dt;STATE.rotation.x+=(0-STATE.rotation.x)*2.0*dt;}else if(STATE.mode==='SCATTER') STATE.rotation.y+=0.1*dt;}
             
             mainGroup.rotation.y=STATE.rotation.y;mainGroup.rotation.x=STATE.rotation.x;
+            mainGroup.updateMatrixWorld(true);
             particleSystem.forEach(p=>p.update(dt,STATE.mode,STATE.focusTarget));
             drawInstances(et);composer.render();
         }
