@@ -189,13 +189,13 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 #holiday{display:block;width:min(78vw,47vh,500px);max-width:86vw;filter:drop-shadow(0 2px 9px #e7a63565);margin:auto}
 #holiday[hidden],#title-container.script h1{display:none}
 .title-line{line-height:1.04;white-space:pre-wrap;overflow-wrap:anywhere;max-width:86vw}
-#gesture-hint{bottom:calc(94px + env(safe-area-inset-bottom));font-size:12px;line-height:1.5;letter-spacing:1.5px;color:#ffecc899;text-shadow:0 1px 6px #000}
+#gesture-hint{bottom:calc(88px + env(safe-area-inset-bottom));font-size:12px;line-height:1.5;letter-spacing:1.5px;color:#ffecc899;text-shadow:0 1px 6px #000}
 #webcam-wrapper{z-index:25}
 #webcam-wrapper.camera-hidden{visibility:hidden}
 #top-right-controls{z-index:42;flex-direction:row;gap:8px}
 #top-right-controls button{border-radius:22px;min-height:36px;background:#16130ebb;color:#efd8a9;border:1px solid #ddbe7d4a;font-size:12px}
 #mobile-bar{display:flex;align-items:center;justify-content:space-around;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:61;padding:6px;gap:4px;background:#15120edb;border:1px solid #f7d18447;box-shadow:0 5px 25px #0007,inset 0 1px 1px #ffffff16;border-radius:38px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);width:max-content;max-width:95vw;box-sizing:border-box}
-.mbtn{border:0;color:#ffeac2;background:transparent;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:13px/1.2 inherit;letter-spacing:.08em;min-width:0;padding:0 18px;height:44px;border-radius:26px;transition:background .25s,color .25s;white-space:nowrap;font-family:inherit;box-sizing:border-box}
+.mbtn{border:0;color:#ffeac2;background:transparent;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:13px;line-height:1.2;letter-spacing:.08em;min-width:0;padding:0 18px;height:44px;border-radius:26px;transition:background .25s,color .25s;white-space:nowrap;font-family:inherit;box-sizing:border-box}
 .mbtn:hover{background:#ffe5ae16}.mbtn.active{background:#f6d191;color:#291908}
 .mbtn svg{width:20px;height:20px;flex-shrink:0}
 #mb-photo{position:relative;overflow:hidden}
@@ -206,7 +206,7 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 #toggle-cam-btn{font-size:11px}
 button:focus-visible,.mbtn:focus-within{outline:2px solid #ffe5b7;outline-offset:2px}
 @media (min-width:761px) and (hover:hover) {
-  #left-sidebar{height:auto;max-height:calc(100dvh - 158px);overflow:auto;pointer-events:auto;width:258px;transform:none;z-index:22;}
+  #left-sidebar{height:auto;max-height:calc(100dvh - 210px);overflow:auto;pointer-events:auto;width:258px;transform:none;z-index:22;}
   #left-sidebar .top-left-panel{flex:none}
   #left-sidebar.panel-hidden,.bottom-left-panel.panel-hidden{visibility:hidden}
   .bottom-left-panel{width:258px;transform:none;z-index:23}
@@ -218,8 +218,8 @@ button:focus-visible,.mbtn:focus-within{outline:2px solid #ffe5b7;outline-offset
   .mbtn{padding:0;height:52px;flex:1;flex-direction:column;gap:5px;font-size:11px;border-radius:20px;letter-spacing:.02em}
   #mb-settings{display:flex}
   #toggle-ui-btn{display:none}
-  #fs-btn{width:36px;overflow:hidden;font-size:0 !important}
-  #fs-btn:before{content:'⛶';font-size:21px}
+  #top-right-controls #fs-btn{width:36px;height:36px;box-sizing:border-box;overflow:hidden;font-size:0 !important;padding:0!important;line-height:1;border-radius:50%;display:grid;place-content:center}
+  #fs-btn:before{content:'';width:16px;height:16px;border:1.5px solid currentColor;box-sizing:border-box;clip-path:polygon(0 0,35% 0,35% 28%,65% 28%,65% 0,100% 0,100% 35%,70% 35%,70% 65%,100% 65%,100% 100%,65% 100%,65% 72%,35% 72%,35% 100%,0 100%,0 65%,30% 65%,30% 35%,0 35%)}
   #gesture-hint{bottom:calc(78px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.07em}
   #left-sidebar{padding:8px 8px 18px;bottom:calc(76px + env(safe-area-inset-bottom))}
   #left-sidebar>div{flex:none}
@@ -237,6 +237,10 @@ button:focus-visible,.mbtn:focus-within{outline:2px solid #ffe5b7;outline-offset
 }
 @media(max-width:380px){.mbtn{font-size:10px}}
 #camera-note{color:#ecd6b7;font-size:11px;text-align:center;margin:6px 2px;line-height:1.6;grid-column:span 2}
+
+#gesture-hint{width:fit-content;max-width:90%;padding:4px 10px;left:50%;transform:translateX(-50%);border-radius:24px;background:#08060399;color:#ffebc8cb;white-space:nowrap}
+@media (max-height:635px){#gesture-hint{display:none}}
+@media (max-width:760px),(hover:none) and (pointer:coarse){#gesture-hint{white-space:normal;width:max-content}}
 
 </style>
     </head><body><div id="loader"><div class="spinner"></div><div class="loader-text">正在点亮圣诞树…</div></div><div id="canvas-container"></div><div id="title-container" class="script"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="18 9 866 180" id="holiday" aria-label="Merry Christmas" role="img">
@@ -1608,7 +1612,7 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
             colors: { bg: 0x000000, champagneGold: 0xffd966, deepGreen: 0x03180a, accentRed: 0x990000 },
             particles: { count: 1500, dustCount: 2500, treeHeight: 24, treeRadius: 8 },
             snow: { count: 1500, range: 70, speed: 3.5, sizeBase: 0.12, sizeVar: 0.1 }, 
-            camera: { z: Math.max(51,25*innerHeight/innerWidth) },
+            camera: { z: cameraFit() },
             interaction: { rotationSpeed: 1.4, grabRadius: 0.25 }
         };
 
@@ -1635,7 +1639,7 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
                 setTimeout(() => applyTextConfig(EXPORTED_DATA.text.fontKey, EXPORTED_DATA.text.line1, EXPORTED_DATA.text.line2, EXPORTED_DATA.text.size, EXPORTED_DATA.text.color), 100);
             }
 
-            initThree(); setupEnvironment(); setupLights(); createTextures(); createParticles(); createDust(); createSnow(); createDefaultPhotos(); setupPostProcessing(); setupEvents(); animate();
+            initThree(); setupEnvironment(); setupLights(); createTextures(); createParticles(); createDust(); buildInstances(); createSnow(); createDefaultPhotos(); setupPostProcessing(); setupEvents(); animate();
             
             const loader = document.getElementById('loader');
             if(loader) { loader.style.opacity = 0; setTimeout(() => loader.remove(), 500); }
@@ -1716,7 +1720,7 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
         window.stopRotate=()=> { manualRotateState={x:0,y:0}; };
         window.resetRotation=()=> { STATE.rotation={x:0,y:0}; if(STATE.mode!=='TREE')setMode('TREE'); };
 
-        function initThree() { const c=document.getElementById('canvas-container'); scene=new THREE.Scene(); scene.background=new THREE.Color(CONFIG.colors.bg); scene.fog=new THREE.FogExp2(CONFIG.colors.bg,0.01); camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,1000); camera.position.set(0,2,CONFIG.camera.z); renderer=new THREE.WebGLRenderer({antialias:!IS_MOBILE,alpha:false,powerPreference:"high-performance"}); renderer.setSize(window.innerWidth,window.innerHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio,IS_MOBILE?1.5:1.75)); renderer.toneMapping=THREE.ReinhardToneMapping; renderer.toneMappingExposure=2.2; c.appendChild(renderer.domElement); mainGroup=new THREE.Group(); scene.add(mainGroup); }
+        function initThree() { const c=document.getElementById('canvas-container'); scene=new THREE.Scene(); scene.background=new THREE.Color(CONFIG.colors.bg); scene.fog=new THREE.FogExp2(CONFIG.colors.bg,0.01); camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,1000); camera.position.set(0,cameraY(),CONFIG.camera.z); renderer=new THREE.WebGLRenderer({antialias:!IS_MOBILE,alpha:false,powerPreference:"high-performance"}); renderer.setSize(window.innerWidth,window.innerHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio,IS_MOBILE?1.5:1.75)); renderer.toneMapping=THREE.ReinhardToneMapping; renderer.toneMappingExposure=2.2; c.appendChild(renderer.domElement); mainGroup=new THREE.Group(); scene.add(mainGroup); }
         function setupEnvironment() { const p=new THREE.PMREMGenerator(renderer); scene.environment=p.fromScene(new RoomEnvironment(),0.04).texture; }
         function setupLights() { scene.add(new THREE.AmbientLight(0xffffff,0.6)); const i=new THREE.PointLight(0xffaa00,2,20); i.position.set(0,5,0); mainGroup.add(i); const s1=new THREE.SpotLight(0xffcc66,1200); s1.position.set(30,40,40); s1.angle=0.5; s1.penumbra=0.5; scene.add(s1); const s2=new THREE.SpotLight(0x6688ff,600); s2.position.set(-30,20,-30); scene.add(s2); const f=new THREE.DirectionalLight(0xffeebb,0.8); f.position.set(0,0,50); scene.add(f); }
         function setupPostProcessing() { const r=new RenderPass(scene,camera); const b=new UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight),1.5,0.4,0.85); b.threshold=0.86; b.strength=IS_MOBILE?0.42:0.55; b.radius=IS_MOBILE?0.32:0.4; composer=new EffectComposer(renderer); composer.addPass(r); composer.addPass(b); }
@@ -1743,13 +1747,70 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
             constructor(m,t,d=false){this.mesh=m;this.type=t;this.isDust=d;this.posTree=new THREE.Vector3();this.posScatter=new THREE.Vector3();this.baseScale=m.scale.x;this.photoId=null;const s=(t==='PHOTO')?0.3:2.0;this.spinSpeed=new THREE.Vector3((Math.random()-0.5)*s,(Math.random()-0.5)*s,(Math.random()-0.5)*s);this.calcPos();}
             calcPos(){const h=CONFIG.particles.treeHeight;let t=Math.pow(Math.random(),0.8);const y=(t*h)-(h/2);let rm=Math.max(0.5,CONFIG.particles.treeRadius*(1.0-t));const a=t*50*Math.PI+Math.random()*Math.PI;const r=rm*(0.8+Math.random()*0.4);this.posTree.set(Math.cos(a)*r,y,Math.sin(a)*r);let rs=this.isDust?(12+Math.random()*20):(8+Math.random()*12);const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);this.posScatter.set(rs*Math.sin(ph)*Math.cos(th),rs*Math.sin(ph)*Math.sin(th),rs*Math.cos(ph));}
             update(dt,mode,ft){
-                let tg=this.posTree; if(mode==='SCATTER')tg=this.posScatter; else if(mode==='FOCUS'){if(this.mesh===ft){let off=new THREE.Vector3(0,2,camera.position.z-12);const im=new THREE.Matrix4().copy(mainGroup.matrixWorld).invert();tg=off.applyMatrix4(im);}else tg=this.posScatter;}
+                let tg=this.posTree; if(mode==='SCATTER')tg=this.posScatter; else if(mode==='FOCUS'){if(this.mesh===ft){let off=new THREE.Vector3(0,camera.position.y,camera.position.z-12);const im=new THREE.Matrix4().copy(mainGroup.matrixWorld).invert();tg=off.applyMatrix4(im);}else tg=this.posScatter;}
                 const ls=(mode==='FOCUS'&&this.mesh===ft)?8.0:4.0; this.mesh.position.lerp(tg,ls*dt);
                 if(mode==='SCATTER'){this.mesh.rotation.x+=this.spinSpeed.x*dt;this.mesh.rotation.y+=this.spinSpeed.y*dt;this.mesh.rotation.z+=this.spinSpeed.z*dt;}else if(mode==='TREE'){this.mesh.rotation.x=THREE.MathUtils.lerp(this.mesh.rotation.x,0,dt);this.mesh.rotation.z=THREE.MathUtils.lerp(this.mesh.rotation.z,0,dt);this.mesh.rotation.y+=0.5*dt;}
                 if(mode==='FOCUS'&&this.mesh===ft){this.mesh.lookAt(camera.position);if(STATE.focusType===1)this.mesh.rotateZ(0.38);if(STATE.focusType===2)this.mesh.rotateZ(-0.15);if(STATE.focusType===3)this.mesh.rotateX(-0.4);}
-                let s=this.baseScale;if(this.isDust){s=this.baseScale*(0.8+0.4*Math.sin(clock.elapsedTime*4+this.mesh.id));if(mode==='TREE')s=0;}else if(mode==='SCATTER'&&this.type==='PHOTO')s=this.baseScale*2.5;else if(mode==='FOCUS'){if(this.mesh===ft){if(STATE.focusType===2)s=3.5;else if(STATE.focusType===3)s=4.8;else s=Math.min(4.2,5.3*camera.aspect);}else s=this.baseScale*0.8;}this.mesh.scale.lerp(new THREE.Vector3(s,s,s),6*dt);
+                let s=this.baseScale;if(this.isDust){s=this.baseScale*(0.8+0.4*Math.sin(clock.elapsedTime*4+this.mesh.id));if(mode==='TREE')s=0;}else if(mode==='SCATTER'&&this.type==='PHOTO')s=this.baseScale*2.5;else if(mode==='FOCUS'){if(this.mesh===ft){if(STATE.focusType===2)s=3.5;else if(STATE.focusType===3)s=4.8;else s=Math.min(4.2,5.3*camera.aspect);}else s=this.baseScale*0.8;}this.mesh.scale.setScalar(THREE.MathUtils.lerp(this.mesh.scale.x,s,6*dt));
             }
         }
+
+                // 同材质的装饰合并绘制，保留每个粒子的运动轨迹。
+        const batches=[];
+        let topper;
+        function buildInstances(){
+            const groups=new Map();
+            for(const p of particleSystem){
+                if(p.type==='PHOTO')continue;
+                if(!groups.has(p.type))groups.set(p.type,[]);
+                groups.get(p.type).push(p.mesh);
+            }
+            for(const [type,items] of groups){
+                const mesh=new THREE.InstancedMesh(items[0].geometry,items[0].material,items.length);
+                mesh.frustumCulled=false;
+                mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+                mainGroup.add(mesh);
+                batches.push({mesh,items,type});
+            }
+            if(!topper){
+                const shape=new THREE.Shape();
+                for(let i=0;i<10;i++){
+                    const a=Math.PI/2+i*Math.PI/5,r=i%2?.67:1.52;
+                    shape[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);
+                }
+                shape.closePath();
+                const geo=new THREE.ExtrudeGeometry(shape,{depth:.23,bevelThickness:.10,bevelSize:.085,bevelSegments:2});
+                const mat=new THREE.MeshStandardMaterial({color:0xffd97a,emissive:0xffb02d,emissiveIntensity:.91,metalness:.76,roughness:.32});
+                topper=new THREE.Mesh(geo,mat);
+                topper.position.set(0,CONFIG.particles.treeHeight/2+1.36,0);
+                const cv=document.createElement('canvas');cv.width=cv.height=128;
+                const x=cv.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+                g.addColorStop(0,'#ffe99cff');g.addColorStop(.25,'#ffbb48a3');g.addColorStop(.6,'#ff9d231e');g.addColorStop(1,'#ff9d2300');
+                x.fillStyle=g;x.fillRect(0,0,128,128);
+                const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.62}));
+                glow.scale.set(8,8,1);topper.add(glow);mainGroup.add(topper);
+            }
+        }
+        function drawInstances(time){
+            topper.visible=STATE.mode==='TREE';
+            topper.quaternion.copy(mainGroup.quaternion).invert();
+            topper.rotateY(.28*Math.sin(time*.9));
+            topper.material.emissiveIntensity=1.08+.24*Math.sin(time*1.8);
+            for(const {mesh,items,type} of batches){
+                mesh.visible=type!=='DUST'||STATE.mode!=='TREE';
+                if(!mesh.visible)continue;
+                for(let i=0;i<items.length;i++){items[i].updateMatrix();mesh.setMatrixAt(i,items[i].matrix)}
+                mesh.instanceMatrix.needsUpdate=true;
+            }
+        }
+        function clearBatches(){
+            for(const {mesh} of batches){
+                mainGroup.remove(mesh);mesh.dispose();mesh.geometry.dispose();mesh.material.dispose();
+            }
+            batches.length=0;
+        }
+        function cameraFit(){return Math.max(innerHeight<550?57:52,25.8*innerHeight/innerWidth)}
+        function cameraY(){return innerHeight<550?-.65:innerWidth/innerHeight<.75?1.55:.13}
 
         function createParticles() {
             const sg=new THREE.SphereGeometry(0.5,IS_MOBILE?12:18,IS_MOBILE?10:14); const bg=new THREE.BoxGeometry(0.55,0.55,0.55); const c=new THREE.CatmullRomCurve3([new THREE.Vector3(0,-0.5,0),new THREE.Vector3(0,0.3,0),new THREE.Vector3(0.1,0.5,0),new THREE.Vector3(0.3,0.4,0)]); const cg=new THREE.TubeGeometry(c,16,0.08,8,false);
@@ -1757,10 +1818,10 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
             const grm=new THREE.MeshStandardMaterial({color:CONFIG.colors.deepGreen,metalness:0.2,roughness:0.8,emissive:0x002200,emissiveIntensity:0.2});
             const rm=new THREE.MeshPhysicalMaterial({color:CONFIG.colors.accentRed,metalness:0.3,roughness:0.2,clearcoat:1,emissive:0x330000});
             const cm=new THREE.MeshStandardMaterial({map:caneTexture,roughness:0.4});
-            for(let i=0;i<CONFIG.particles.count;i++){const r=Math.random();let m,t;if(r<0.4){m=new THREE.Mesh(bg,grm);t='BOX';}else if(r<0.7){m=new THREE.Mesh(bg,gm);t='GOLD_BOX';}else if(r<0.92){m=new THREE.Mesh(sg,gm);t='GOLD_SPHERE';}else if(r<0.97){m=new THREE.Mesh(sg,rm);t='RED';}else{m=new THREE.Mesh(cg,cm);t='CANE';}const s=0.4+Math.random()*0.5;m.scale.set(s,s,s);m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);mainGroup.add(m);particleSystem.push(new Particle(m,t,false));}
-            const st=new THREE.Mesh(new THREE.OctahedronGeometry(1.2,0),new THREE.MeshStandardMaterial({color:0xffdd88,emissive:0xffaa00,emissiveIntensity:1,metalness:1,roughness:0}));st.position.set(0,CONFIG.particles.treeHeight/2+1.2,0);mainGroup.add(st);mainGroup.add(photoMeshGroup);
+            for(let i=0;i<CONFIG.particles.count;i++){const r=Math.random();let m,t;if(r<0.4){m=new THREE.Mesh(bg,grm);t='BOX';}else if(r<0.7){m=new THREE.Mesh(bg,gm);t='GOLD_BOX';}else if(r<0.92){m=new THREE.Mesh(sg,gm);t='GOLD_SPHERE';}else if(r<0.97){m=new THREE.Mesh(sg,rm);t='RED';}else{m=new THREE.Mesh(cg,cm);t='CANE';}const s=0.4+Math.random()*0.5;m.scale.set(s,s,s);m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);particleSystem.push(new Particle(m,t,false));}
+            mainGroup.add(photoMeshGroup);
         }
-        function createDust(){const g=new THREE.TetrahedronGeometry(0.08,0);const m=new THREE.MeshBasicMaterial({color:0xffeebb,transparent:true,opacity:0.8});for(let i=0;i<CONFIG.particles.dustCount;i++){const ms=new THREE.Mesh(g,m);ms.scale.setScalar(0.5+Math.random());mainGroup.add(ms);particleSystem.push(new Particle(ms,'DUST',true));}}
+        function createDust(){const g=new THREE.TetrahedronGeometry(0.08,0);const m=new THREE.MeshBasicMaterial({color:0xffeebb,transparent:true,opacity:0.8});for(let i=0;i<CONFIG.particles.dustCount;i++){const ms=new THREE.Mesh(g,m);ms.scale.setScalar(0.5+Math.random());particleSystem.push(new Particle(ms,'DUST',true));}}
         function createDefaultPhotos(){const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');x.fillStyle='#050505';x.fillRect(0,0,512,512);x.strokeStyle='#eebb66';x.lineWidth=15;x.strokeRect(20,20,472,472);x.font='500 60px Times New Roman';x.fillStyle='#eebb66';x.textAlign='center';x.fillText("JOYEUX",256,230);x.fillText("NOEL",256,300);createPhotoTexture(c.toDataURL(),'default');}
         function createPhotoTexture(b,id){
             const img=new Image();
@@ -1803,7 +1864,7 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
             const aspect=imgObj.width/imgObj.height; let w=1.2,h=1.2; if(aspect>1)h=w/aspect; else w=h*aspect;
             const fg=new THREE.BoxGeometry(w+0.2,h+0.2,0.05); const fm=new THREE.MeshStandardMaterial({color:0xbfa06a,metalness:0.35,roughness:0.6,envMapIntensity:0.35,toneMapped:true}); const f=new THREE.Mesh(fg,fm); const pg=new THREE.PlaneGeometry(w,h); const pm=new THREE.MeshBasicMaterial({map:t,toneMapped:false}); pm.color.setRGB(0.85,0.85,0.85); const p=new THREE.Mesh(pg,pm); p.position.z=0.04; const g=new THREE.Group(); g.add(f); g.add(p); const s=0.8; g.scale.set(s,s,s); photoMeshGroup.add(g); const pt=new Particle(g,'PHOTO',false); pt.photoId=id; pt.texture=t; particleSystem.push(pt);
         }
-        window.applyParticleSettings=()=>{const ph=particleSystem.filter(p=>p.type==='PHOTO');const tr=[];mainGroup.children.forEach(c=>{if(c!==photoMeshGroup)tr.push(c)});tr.forEach(c=>mainGroup.remove(c));particleSystem=[...ph];CONFIG.particles.count=parseInt(document.getElementById('slider-tree').value);CONFIG.particles.dustCount=parseInt(document.getElementById('slider-dust').value);createParticles();createDust();createSnow();};
+        window.applyParticleSettings=()=>{const ph=particleSystem.filter(p=>p.type==='PHOTO');clearBatches();particleSystem=[...ph];CONFIG.particles.count=parseInt(document.getElementById('slider-tree').value);CONFIG.particles.dustCount=parseInt(document.getElementById('slider-dust').value);createParticles();createDust();buildInstances();createSnow();};
 
         // ---------- 摄像头 / 手势：带可见状态与重试 ----------
         let CAM_STATE = 'idle', camStream = null, camStarting = false;
@@ -1925,7 +1986,7 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
         function processGestures(r){if(r.landmarks&&r.landmarks.length>0){STATE.hand.detected=true;const lm=r.landmarks[0];STATE.hand.x=(lm[9].x-0.5)*2;STATE.hand.y=(lm[9].y-0.5)*2;const thumb=lm[4],index=lm[8],wrist=lm[0],middle=lm[12];const pd=Math.hypot(thumb.x-index.x,thumb.y-index.y);const od=Math.hypot(middle.x-wrist.x,middle.y-wrist.y);if(STATE.mode==='FOCUS'){if(pd>0.1)setMode('SCATTER');return;}if(pd<0.05&&STATE.mode!=='FOCUS')triggerPhotoGrab();else if(od>0.4)setMode('SCATTER');else if(od<0.2)setMode('TREE');}else STATE.hand.detected=false;}
 
         window.setupEvents=()=>{
-            window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);composer.setSize(window.innerWidth,window.innerHeight)});
+            window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.position.z=cameraFit();camera.position.y=cameraY();camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);composer.setSize(window.innerWidth,window.innerHeight)});
             for(const field of ['file-input','quick-photo'])document.getElementById(field).addEventListener('change',async e=>{
               const items=Array.from(e.target.files);e.target.value='';
               if(!items.length)return;
@@ -1992,17 +2053,17 @@ if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.
             
             mainGroup.rotation.y=STATE.rotation.y;mainGroup.rotation.x=STATE.rotation.x;
             particleSystem.forEach(p=>p.update(dt,STATE.mode,STATE.focusTarget));
-            composer.render();
+            drawInstances(et);composer.render();
         }
         // ================= 移动端运行时 (v17.6.5-m) =================
         const IS_MOBILE = (window.matchMedia && (window.matchMedia('(max-width: 760px)').matches || window.matchMedia('(hover: none) and (pointer: coarse)').matches));
         window.IS_MOBILE = IS_MOBILE;
         if (IS_MOBILE) {
-            CONFIG.particles.count = 700;
+            CONFIG.particles.count = 1000;
             CONFIG.particles.dustCount = 1000;
             CONFIG.snow.count = 600;
             const setSlider = (id, v, max) => { const el = document.getElementById(id); if (el) { if (max) el.max = max; el.value = v; } };
-            setSlider('slider-tree', 700, 1600);
+            setSlider('slider-tree', 1000, 1600);
             setSlider('slider-dust', 1000, 2500);
             setSlider('slider-snow-count', 600, 1500);
             const sheet = document.getElementById('left-sidebar');
@@ -2088,6 +2149,7 @@ if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.
             document.addEventListener('pointerdown', unlock);
         })();
 
+        bgmAudio.volume=.5;
         init().catch(err=>{
           console.error(err);
           const loader=document.getElementById('loader');
